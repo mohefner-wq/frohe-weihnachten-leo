@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+- { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
       background: radial-gradient(circle at top, #132c4e 0%, #091526 60%, #050b14 100%);
@@ -444,6 +444,35 @@
     /* 4. ticket.jpeg in 6x4 Schnipsel zerschneiden */
     const travelImgUrl = 'ticket.jpeg';
 
+    // Türchen 1 -> Feld 1 (Index 0), Türchen 2 -> Feld 2 (Index 1)
+    // Türchen 3..24 -> andere feste Felder (Index 2..23, nie gleicher Tag = gleicher Slot)
+    const dayToSlotIndex = {
+      1: 0,
+      2: 1,
+      3: 13,
+      4: 20,
+      5: 7,
+      6: 16,
+      7: 10,
+      8: 23,
+      9: 4,
+      10: 18,
+      11: 12,
+      12: 2,
+      13: 21,
+      14: 8,
+      15: 15,
+      16: 5,
+      17: 22,
+      18: 11,
+      19: 3,
+      20: 17,
+      21: 9,
+      22: 14,
+      23: 6,
+      24: 19
+    };
+
     let openedDoors = JSON.parse(localStorage.getItem('leo_opened') || '[]');
     let placedPieces = JSON.parse(localStorage.getItem('leo_placed') || '[]');
     let selectedPiece = null;
@@ -484,13 +513,14 @@
       renderAll();
     }
 
-    function placePiece(pieceIdx, slotIdx) {
-      if (pieceIdx !== slotIdx) {
+    function placePiece(dayNum, slotIdx) {
+      const targetSlotIdx = dayToSlotIndex[dayNum];
+      if (targetSlotIdx !== slotIdx) {
         showToast('Passt hier nicht.');
         return;
       }
-      if (!placedPieces.includes(pieceIdx)) {
-        placedPieces.push(pieceIdx);
+      if (!placedPieces.includes(slotIdx)) {
+        placedPieces.push(slotIdx);
         localStorage.setItem('leo_placed', JSON.stringify(placedPieces));
         selectedPiece = null;
         renderAll();
@@ -500,22 +530,23 @@
       }
     }
 
-    function createPieceElement(idx) {
-      const col = idx % 6;
-      const row = Math.floor(idx / 6);
+    function createPieceElement(dayNum) {
+      const targetSlotIdx = dayToSlotIndex[dayNum];
+      const col = targetSlotIdx % 6;
+      const row = Math.floor(targetSlotIdx / 6);
       const div = document.createElement('div');
-      div.className = 'puzzle-piece' + (selectedPiece === idx ? ' selected' : '');
+      div.className = 'puzzle-piece' + (selectedPiece === dayNum ? ' selected' : '');
       div.style.backgroundImage = `url(${travelImgUrl})`;
       div.style.backgroundSize = '600% 400%';
       div.style.backgroundPosition = `${(col / 5) * 100}% ${(row / 3) * 100}%`;
       div.draggable = true;
 
       div.addEventListener('dragstart', (e) => {
-        e.dataTransfer.setData('text/plain', String(idx));
+        e.dataTransfer.setData('text/plain', String(dayNum));
       });
       div.addEventListener('click', (e) => {
         e.stopPropagation();
-        selectedPiece = selectedPiece === idx ? null : idx;
+        selectedPiece = selectedPiece === dayNum ? null : dayNum;
         renderPuzzle();
       });
       return div;
@@ -546,15 +577,18 @@
       for (let i = 0; i < 24; i++) {
         const slot = document.createElement('div');
         slot.className = 'puzzle-slot' + (selectedPiece !== null && !placedPieces.includes(i) ? ' highlight' : '');
-        if (placedPieces.includes(i)) {
-          slot.appendChild(createPieceElement(i));
+        const placedDay = Object.keys(dayToSlotIndex).find(
+          d => Number(d) && dayToSlotIndex[d] === i && placedPieces.includes(i)
+        );
+        if (placedDay) {
+          slot.appendChild(createPieceElement(Number(placedDay)));
         } else {
           slot.textContent = i + 1;
           slot.addEventListener('dragover', (e) => e.preventDefault());
           slot.addEventListener('drop', (e) => {
             e.preventDefault();
-            const pieceIdx = Number(e.dataTransfer.getData('text/plain'));
-            placePiece(pieceIdx, i);
+            const dayNum = Number(e.dataTransfer.getData('text/plain'));
+            placePiece(dayNum, i);
           });
           slot.addEventListener('click', () => {
             if (selectedPiece !== null) placePiece(selectedPiece, i);
@@ -565,9 +599,8 @@
 
       tray.innerHTML = '';
       openedDoors
-        .map(day => day - 1)
-        .filter(idx => !placedPieces.includes(idx))
-        .forEach(idx => tray.appendChild(createPieceElement(idx)));
+        .filter(day => !placedPieces.includes(dayToSlotIndex[day]))
+        .forEach(day => tray.appendChild(createPieceElement(day)));
     }
 
     function renderAll() {
