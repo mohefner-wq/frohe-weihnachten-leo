@@ -3,587 +3,579 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frohe Weihnachten Leo</title>
+  <title>Frohe Weihnachten Leo 🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      font-family: 'Comic Sans MS', 'Trebuchet MS', Arial, sans-serif;
-      background: linear-gradient(180deg, #0b2545 0%, #13315c 45%, #1d4e4e 100%);
-      color: #ffffff;
+      background: radial-gradient(circle at top, #132c4e 0%, #091526 60%, #050b14 100%);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
       overflow-x: hidden;
       position: relative;
-      padding: 24px 16px 64px;
     }
 
-    #snow-layer {
+    /* Schneefall */
+    #snow-canvas {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
+      z-index: 50;
     }
 
-    .flake {
-      position: absolute;
-      top: -24px;
-      color: #ffffff;
-      user-select: none;
-      animation: snowFall linear infinite;
-    }
-
-    @keyframes snowFall {
-      0% {
-        transform: translateY(-24px) translateX(0px) rotate(0deg);
-      }
-      50% {
-        transform: translateY(50vh) translateX(16px) rotate(180deg);
-      }
-      100% {
-        transform: translateY(106vh) translateX(-14px) rotate(360deg);
-      }
-    }
-
-    .container {
+    /* Kopfbereich: Sticker links + Bunte Überschrift + Sticker rechts */
+    header {
       position: relative;
-      z-index: 2;
-      max-width: 1120px;
-      margin: 0 auto;
+      z-index: 10;
+      padding: 32px 16px 24px;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 36px;
-    }
-
-    .top-header {
-      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
+      gap: 24px;
       text-align: center;
     }
 
-    .leo-sticker {
-      width: 96px;
-      height: 96px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 4px solid #ffd166;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-      animation: wackle 2.2s ease-in-out infinite;
-      background: #ffffff;
+    h1.rainbow-title {
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: clamp(2.5rem, 5.8vw, 4.6rem);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-shadow: 0 4px 14px rgba(0,0,0,0.65);
+      line-height: 1.1;
     }
 
-    .leo-sticker.right {
-      animation-delay: -1.1s;
-    }
-
-    @keyframes wackle {
-      0%, 100% {
-        transform: rotate(-8deg);
-      }
-      25% {
-        transform: rotate(8deg);
-      }
-      50% {
-        transform: rotate(-6deg);
-      }
-      75% {
-        transform: rotate(7deg);
-      }
-    }
-
-    .title-text {
-      font-size: clamp(2rem, 5vw, 3.6rem);
-      font-weight: 900;
-      letter-spacing: 1px;
-      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-    }
-
-    .title-text span {
+    h1.rainbow-title span {
       display: inline-block;
+      transition: transform 0.2s ease;
+    }
+    h1.rainbow-title span:hover {
+      transform: translateY(-6px) scale(1.12);
     }
 
-    .content-area {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 36px;
-      align-items: center;
-    }
-
-    .tree-box {
-      position: relative;
-      width: 100%;
-      max-width: 430px;
-      margin: 0 auto;
-      padding: 56px 24px 36px;
+    /* Wackelnde Sticker links & rechts */
+    .sticker-wrapper {
+      width: 112px;
+      height: 142px;
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
+      transform-origin: bottom center;
+      filter: drop-shadow(0 0 3px #ffffff)
+              drop-shadow(0 0 3px #ffffff)
+              drop-shadow(0 8px 14px rgba(0,0,0,0.65));
     }
 
-    .tree-shape {
+    .sticker-wrapper.left {
+      animation: wiggleLeft 2.1s ease-in-out infinite;
+    }
+
+    .sticker-wrapper.right {
+      animation: wiggleRight 2.1s ease-in-out infinite;
+    }
+
+    .sticker-wrapper img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 16px;
+    }
+
+    @keyframes wiggleLeft {
+      0%   { transform: rotate(-7deg) translateY(0); }
+      50%  { transform: rotate(7deg) translateY(-4px); }
+      100% { transform: rotate(-7deg) translateY(0); }
+    }
+
+    @keyframes wiggleRight {
+      0%   { transform: rotate(7deg) translateY(-4px); }
+      50%  { transform: rotate(-7deg) translateY(0); }
+      100% { transform: rotate(7deg) translateY(-4px); }
+    }
+
+    /* Hauptbereich */
+    .main-layout {
       position: relative;
-      width: 100%;
-      background: linear-gradient(180deg, #2b9348 0%, #1b6b32 65%, #14532d 100%);
-      border-radius: 28px;
-      padding: 44px 18px 28px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
-      border: 3px solid #80ed99;
-    }
-
-    .tree-top-star {
-      position: absolute;
-      top: -28px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 2.6rem;
-      color: #ffd166;
-      text-shadow: 0 0 16px rgba(255, 209, 102, 0.95);
-    }
-
-    .doors {
+      z-index: 10;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 20px 60px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .main-layout { grid-template-columns: 1fr; }
     }
 
-    .door-btn {
-      aspect-ratio: 1 / 1;
-      border-radius: 12px;
-      border: 2px solid #ffd166;
-      background: #c1121f;
-      color: #ffffff;
-      font-size: 1.05rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-      transition: transform 0.15s ease, background 0.2s ease;
-    }
-
-    .door-btn:hover:not(:disabled) {
-      transform: scale(1.05);
-      background: #e63946;
-    }
-
-    .door-btn.opened {
-      background: #2a9d8f;
-      border-color: #e9c46a;
-    }
-
-    .door-btn.locked {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.3);
-      color: rgba(255, 255, 255, 0.6);
-      cursor: not-allowed;
-    }
-
-    .puzzle-area {
+    /* Weihnachtsbaum */
+    .tree-section {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
     }
 
-    .tray {
-      min-height: 76px;
-      width: 100%;
-      max-width: 480px;
-      padding: 10px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 2px dashed rgba(255, 209, 102, 0.6);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .piece {
-      width: 66px;
-      height: 44px;
-      border-radius: 6px;
-      border: 2px solid #ffd166;
-      background-image: url('ticket.jpeg');
-      background-size: 600% 400%;
-      background-repeat: no-repeat;
-      cursor: grab;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    .tree-container {
+      position: relative;
+      width: min(100%, 540px);
+      aspect-ratio: 540 / 650;
       user-select: none;
     }
 
-    .piece:active {
-      cursor: grabbing;
-    }
-
-    .puzzle-grid {
+    .tree-svg {
       width: 100%;
-      max-width: 480px;
-      aspect-ratio: 6 / 4;
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      grid-template-rows: repeat(4, 1fr);
-      gap: 3px;
-      padding: 8px;
-      border-radius: 16px;
-      background: rgba(0, 0, 0, 0.4);
-      border: 3px solid #ffd166;
+      height: 100%;
+      filter: drop-shadow(0 18px 28px rgba(0,0,0,0.65));
     }
 
-    .drop-cell {
-      border-radius: 5px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px dashed rgba(255, 255, 255, 0.35);
+    /* Türchen auf dem Baum */
+    .door {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      transform: translate(-50%, -50%);
+      border-radius: 10px;
+      border: 2px solid #ffd166;
+      background: linear-gradient(145deg, #c1121f, #780000);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    .door:hover {
+      transform: translate(-50%, -50%) scale(1.14);
+      box-shadow: 0 0 14px #ffd166;
+      z-index: 5;
+    }
+    .door.opened {
+      background: linear-gradient(145deg, #2a9d8f, #1b4332);
+      border-color: #a8ff78;
+      color: #e9ffdb;
+    }
+
+    /* Puzzle-Bereich */
+    .puzzle-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 14px 35px rgba(0,0,0,0.45);
+    }
+
+    .puzzle-card h2 {
+      font-size: 1.55rem;
+      margin-bottom: 14px;
+      color: #ffd166;
+    }
+
+    /* 6x4 Puzzle-Brett */
+    .puzzle-board {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3px;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 6px;
+      border-radius: 12px;
+      border: 2px dashed rgba(255, 209, 102, 0.45);
+      aspect-ratio: 6 / 4;
+      margin-bottom: 16px;
+    }
+
+    .puzzle-slot {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 4px;
       position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.25);
+      cursor: pointer;
+    }
+    .puzzle-slot.highlight {
+      outline: 2px solid #ffd166;
+      background: rgba(255, 209, 102, 0.2);
     }
 
-    .drop-cell.over {
-      background: rgba(255, 209, 102, 0.25);
-      border-color: #ffd166;
+    /* Freigeschaltete Schnipsel */
+    .puzzle-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 74px;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 12px;
     }
 
-    .drop-cell .piece {
+    .puzzle-piece {
+      width: 68px;
+      height: 52px;
+      border-radius: 6px;
+      border: 2px solid #fff;
+      cursor: grab;
+      background-size: 600% 400%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      transition: transform 0.15s;
+    }
+    .puzzle-piece.selected {
+      outline: 3px solid #ffd166;
+      transform: scale(1.08);
+    }
+    .puzzle-slot .puzzle-piece {
       width: 100%;
       height: 100%;
       border: none;
-      border-radius: 4px;
-      box-shadow: none;
+      border-radius: 3px;
+      cursor: default;
     }
 
-    .modal-overlay {
+    /* Überraschungs-Modal */
+    #voucher-modal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 200;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 30;
     }
-
-    .modal-overlay.show {
-      display: flex;
-    }
-
-    .modal-box {
-      max-width: 500px;
+    .voucher-box {
+      background: linear-gradient(135deg, #fff8e7, #ffe5b4);
+      color: #2b1d0e;
+      max-width: 520px;
       width: 100%;
-      background: #13315c;
-      border: 3px solid #ffd166;
-      border-radius: 22px;
-      padding: 24px;
+      border-radius: 24px;
+      padding: 32px;
       text-align: center;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+      border: 4px solid #d97706;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
     }
-
-    .modal-box h2 {
-      color: #ffd166;
-      margin-bottom: 12px;
-      font-size: 1.7rem;
+    .voucher-box h2 {
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: 2.4rem;
+      color: #b91c1c;
+      margin-bottom: 10px;
     }
-
-    .modal-box p {
-      margin-bottom: 16px;
-      line-height: 1.45;
-    }
-
-    .modal-box img {
-      width: 100%;
-      max-height: 240px;
-      object-fit: contain;
-      border-radius: 12px;
+    .voucher-box p {
+      font-size: 1.1rem;
+      line-height: 1.5;
       margin-bottom: 18px;
     }
-
-    .modal-close {
-      padding: 10px 22px;
+    .close-voucher {
+      background: #b91c1c;
+      color: #fff;
       border: none;
+      padding: 10px 24px;
       border-radius: 999px;
-      background: #ffd166;
-      color: #0b2545;
-      font-weight: 800;
+      font-size: 1rem;
+      font-weight: 700;
       cursor: pointer;
     }
+
+    /* Toast Hinweis */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid #ffd166;
+      padding: 10px 20px;
+      border-radius: 999px;
+      z-index: 150;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    #toast.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <div id="snow-layer"></div>
-  <audio id="christmas-audio" src="merry-christmas.mp3" loop preload="auto"></audio>
 
-  <div class="container">
-    <header class="top-header">
-      <img src="leo-pferd.jpeg" alt="Leo auf dem Pferd" class="leo-sticker left" />
-      <h1 class="title-text" id="rainbow-title">Frohe Weihnachten Leo</h1>
-      <img src="leo-pferd.jpeg" alt="Leo auf dem Pferd" class="leo-sticker right" />
-    </header>
+  <canvas id="snow-canvas"></canvas>
 
-    <main class="content-area">
-      <div class="tree-box">
-        <div class="tree-shape">
-          <div class="tree-top-star">★</div>
-          <div class="doors" id="doors-container"></div>
-        </div>
+  <!-- Musik spielt automatisch ab -->
+  <audio id="bg-music" src="merry-christmas.mp3" loop autoplay preload="auto"></audio>
+
+  <header>
+    <div class="sticker-wrapper left" title="Leo & Pferd">
+      <img src="leo-pferd.jpeg" alt="Leo und Pferd links" />
+    </div>
+
+    <h1 class="rainbow-title" id="rainbow-title">Frohe Weihnachten Leo</h1>
+
+    <div class="sticker-wrapper right" title="Leo & Pferd">
+      <img src="leo-pferd.jpeg" alt="Leo und Pferd rechts" />
+    </div>
+  </header>
+
+  <main class="main-layout">
+    <!-- Weihnachtsbaum mit 24 Türchen -->
+    <section class="tree-section">
+      <div class="tree-container" id="tree-container">
+        <svg class="tree-svg" viewBox="0 0 540 650" xmlns="http://www.w3.org/2000/svg">
+          <rect x="235" y="545" width="70" height="80" rx="8" fill="#5c3a21" />
+          <polygon points="270,35 165,205 375,205" fill="#1b5e20" />
+          <polygon points="270,130 120,340 420,340" fill="#237028" />
+          <polygon points="270,235 75,470 465,470" fill="#1b5e20" />
+          <polygon points="270,340 40,565 500,565" fill="#144918" />
+          <path d="M185,180 Q270,215 355,180" stroke="#ffd166" stroke-width="4" fill="none" stroke-dasharray="8 8" />
+          <path d="M135,315 Q270,360 405,315" stroke="#ff6b6b" stroke-width="4" fill="none" stroke-dasharray="8 8" />
+          <path d="M90,445 Q270,495 450,445" stroke="#4cc9f0" stroke-width="4" fill="none" stroke-dasharray="8 8" />
+          <circle cx="215" cy="175" r="10" fill="#ef476f" />
+          <circle cx="325" cy="170" r="10" fill="#ffd166" />
+          <circle cx="170" cy="300" r="12" fill="#4cc9f0" />
+          <circle cx="365" cy="305" r="12" fill="#ef476f" />
+          <circle cx="135" cy="435" r="13" fill="#ffd166" />
+          <circle cx="400" cy="430" r="13" fill="#06d6a0" />
+          <circle cx="110" cy="535" r="14" fill="#ef476f" />
+          <circle cx="430" cy="530" r="14" fill="#4cc9f0" />
+          <polygon points="270,4 278,26 301,26 283,40 290,62 270,48 250,62 257,40 239,26 262,26" fill="#ffd166" />
+        </svg>
       </div>
+    </section>
 
-      <div class="puzzle-area">
-        <div class="tray" id="piece-tray"></div>
-        <div class="puzzle-grid" id="puzzle-grid"></div>
-      </div>
-    </main>
-  </div>
+    <!-- Weihnachtpuzzle -->
+    <section class="puzzle-card">
+      <h2>Weihnachtpuzzle</h2>
+      <div class="puzzle-board" id="puzzle-board"></div>
+      <div class="puzzle-tray" id="puzzle-tray"></div>
+    </section>
+  </main>
 
-  <div class="modal-overlay" id="done-modal">
-    <div class="modal-box">
+  <!-- Überraschungs-Modal -->
+  <div id="voucher-modal">
+    <div class="voucher-box">
       <h2>Frohe Weihnachten, Leo!</h2>
-      <p>Alle 24 Puzzleteile sind richtig eingesetzt – hier ist dein Ticket für die Therme Bad Wörishofen!</p>
-      <img src="ticket.jpeg" alt="Therme Bad Wörishofen Ticket" />
-      <button class="modal-close" id="close-done-modal">Schließen</button>
+      <p>Du hast alle 24 Puzzleteile zusammengesetzt – viel Freude mit deinem Ticket!</p>
+      <button class="close-voucher" onclick="document.getElementById('voucher-modal').style.display='none'">Schließen</button>
     </div>
   </div>
 
+  <div id="toast"></div>
+
   <script>
-    const palette = ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#ff924c', '#c77dff'];
-    const titleNode = document.getElementById('rainbow-title');
-    const titleSource = titleNode.textContent;
-    titleNode.innerHTML = '';
-    let colorCounter = 0;
-
-    for (const ch of titleSource) {
-      const span = document.createElement('span');
-      if (ch === ' ') {
-        span.innerHTML = '&nbsp;';
-      } else {
+    /* 1. Bunte Überschrift: kein Buchstabe hat dieselbe Farbe wie sein Nachbar */
+    (function renderRainbowTitle() {
+      const el = document.getElementById('rainbow-title');
+      const text = el.textContent;
+      const palette = ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#c77dff', '#ff924c', '#4cc9f0'];
+      el.innerHTML = '';
+      let lastColor = '';
+      for (const ch of text) {
+        if (ch === ' ') {
+          el.appendChild(document.createTextNode(' '));
+          continue;
+        }
+        const choices = palette.filter(c => c !== lastColor);
+        const color = choices[Math.floor(Math.random() * choices.length)];
+        lastColor = color;
+        const span = document.createElement('span');
         span.textContent = ch;
-        span.style.color = palette[colorCounter % palette.length];
-        colorCounter++;
+        span.style.color = color;
+        el.appendChild(span);
       }
-      titleNode.appendChild(span);
+    })();
+
+    /* 2. Hintergrundmusik (merry-christmas.mp3) automatisch starten */
+    const audio = document.getElementById('bg-music');
+    audio.volume = 0.7;
+
+    function playAutoMusic() {
+      if (!audio.paused) return;
+      audio.play().catch(() => {});
     }
 
-    const snowLayer = document.getElementById('snow-layer');
-    for (let i = 0; i < 40; i++) {
-      const flake = document.createElement('div');
-      flake.className = 'flake';
-      flake.textContent = '❄';
-      flake.style.left = `${Math.random() * 100}%`;
-      flake.style.fontSize = `${12 + Math.random() * 14}px`;
-      flake.style.opacity = `${0.5 + Math.random() * 0.5}`;
-      flake.style.animationDuration = `${6 + Math.random() * 8}s`;
-      flake.style.animationDelay = `-${Math.random() * 10}s`;
-      snowLayer.appendChild(flake);
-    }
-
-    const audioEl = document.getElementById('christmas-audio');
-    function startAudio() {
-      if (!audioEl) return;
-      audioEl.play().catch(() => {});
-    }
-    window.addEventListener('DOMContentLoaded', startAudio);
-    document.addEventListener('click', startAudio, { once: true });
-    document.addEventListener('touchstart', startAudio, { once: true });
-
-    // Tag 1 -> Feld 1, Tag 2 -> Feld 2, Tag 3..24 -> andere feste Felder (nie gleiche Nummer ab 3)
-    const pieceTargetCell = {
-      1: 1,
-      2: 2,
-      3: 14,
-      4: 21,
-      5: 8,
-      6: 17,
-      7: 11,
-      8: 24,
-      9: 5,
-      10: 19,
-      11: 13,
-      12: 3,
-      13: 22,
-      14: 9,
-      15: 16,
-      16: 6,
-      17: 23,
-      18: 12,
-      19: 4,
-      20: 18,
-      21: 10,
-      22: 15,
-      23: 7,
-      24: 20
-    };
-
-    const STATE_KEY = 'leo_advent_puzzle_state_v2';
-    let state = JSON.parse(localStorage.getItem(STATE_KEY) || 'null') || {
-      opened: [],
-      placed: {} // { [cellNumber]: pieceNumber }
-    };
-
-    const today = new Date();
-    const isDec = today.getMonth() === 11;
-    const maxDay = isDec ? Math.min(today.getDate(), 24) : 1;
-
-    const doorsContainer = document.getElementById('doors-container');
-    const tray = document.getElementById('piece-tray');
-    const grid = document.getElementById('puzzle-grid');
-    const modal = document.getElementById('done-modal');
-    const closeModal = document.getElementById('close-done-modal');
-
-    function saveState() {
-      localStorage.setItem(STATE_KEY, JSON.stringify(state));
-    }
-
-    function createPieceElement(pieceNum) {
-      const piece = document.createElement('div');
-      piece.className = 'piece';
-      piece.draggable = true;
-      piece.dataset.piece = pieceNum;
-
-      // Bildausschnitt richtet sich nach dem Ziel-Feld (1..24), damit das fertige Bild stimmt
-      const targetCell = pieceTargetCell[pieceNum];
-      const col = (targetCell - 1) % 6;
-      const row = Math.floor((targetCell - 1) / 6);
-      piece.style.backgroundPosition = `${(col / 5) * 100}% ${(row / 3) * 100}%`;
-
-      piece.addEventListener('dragstart', (e) => {
-        e.dataTransfer.setData('text/plain', String(pieceNum));
-      });
-
-      return piece;
-    }
-
-    function checkSolved() {
-      let correctCount = 0;
-      for (let cell = 1; cell <= 24; cell++) {
-        const placedPiece = state.placed[cell];
-        if (placedPiece && pieceTargetCell[placedPiece] === cell) {
-          correctCount++;
-        }
-      }
-      if (correctCount === 24) {
-        modal.classList.add('show');
-      }
-    }
-
-    function renderBoardAndTray() {
-      tray.innerHTML = '';
-      grid.innerHTML = '';
-
-      const placedPieceNums = Object.values(state.placed);
-
-      // Freigeschaltete Teile, die noch nicht im Raster liegen, in die Ablage legen
-      state.opened.forEach((dayNum) => {
-        if (!placedPieceNums.includes(dayNum)) {
-          tray.appendChild(createPieceElement(dayNum));
-        }
-      });
-
-      tray.addEventListener('dragover', (e) => e.preventDefault());
-      tray.addEventListener('drop', (e) => {
-        e.preventDefault();
-        const pieceNum = Number(e.dataTransfer.getData('text/plain'));
-        if (!pieceNum) return;
-
-        for (const [cellKey, pNum] of Object.entries(state.placed)) {
-          if (pNum === pieceNum) {
-            delete state.placed[cellKey];
-          }
-        }
-        saveState();
-        renderBoardAndTray();
-      });
-
-      // 6x4 Raster aufbauen
-      for (let cellNum = 1; cellNum <= 24; cellNum++) {
-        const cell = document.createElement('div');
-        cell.className = 'drop-cell';
-        cell.dataset.cell = cellNum;
-
-        const existingPiece = state.placed[cellNum];
-        if (existingPiece) {
-          cell.appendChild(createPieceElement(existingPiece));
-        }
-
-        cell.addEventListener('dragover', (e) => {
-          e.preventDefault();
-          cell.classList.add('over');
-        });
-
-        cell.addEventListener('dragleave', () => {
-          cell.classList.remove('over');
-        });
-
-        cell.addEventListener('drop', (e) => {
-          e.preventDefault();
-          cell.classList.remove('over');
-          const pieceNum = Number(e.dataTransfer.getData('text/plain'));
-          if (!pieceNum) return;
-
-          // Falls das Teil schon in einem anderen Feld lag, dort entfernen
-          for (const [k, v] of Object.entries(state.placed)) {
-            if (v === pieceNum) {
-              delete state.placed[k];
-            }
-          }
-
-          // Falls im Zielfeld schon ein anderes Teil liegt, zurück in die Ablage geben
-          if (state.placed[cellNum]) {
-            delete state.placed[cellNum];
-          }
-
-          state.placed[cellNum] = pieceNum;
-          saveState();
-          renderBoardAndTray();
-          checkSolved();
-        });
-
-        grid.appendChild(cell);
-      }
-    }
-
-    for (let day = 1; day <= 24; day++) {
-      const btn = document.createElement('button');
-      btn.className = 'door-btn';
-      btn.textContent = day;
-
-      const alreadyOpened = state.opened.includes(day);
-      const allowedToday = day <= maxDay;
-
-      if (alreadyOpened) {
-        btn.classList.add('opened');
-      } else if (!allowedToday) {
-        btn.classList.add('locked');
-        btn.disabled = true;
-      }
-
-      btn.addEventListener('click', () => {
-        startAudio();
-        if (!allowedToday) return;
-        if (!state.opened.includes(day)) {
-          state.opened.push(day);
-          btn.classList.add('opened');
-          saveState();
-          renderBoardAndTray();
-        }
-      });
-
-      doorsContainer.appendChild(btn);
-    }
-
-    closeModal.addEventListener('click', () => {
-      modal.classList.remove('show');
+    window.addEventListener('DOMContentLoaded', playAutoMusic);
+    ['click', 'touchstart', 'keydown', 'pointerdown'].forEach(evt => {
+      document.addEventListener(evt, playAutoMusic, { passive: true });
     });
 
-    renderBoardAndTray();
-    checkSolved();
+    /* 3. Schneefall */
+    (function initSnow() {
+      const c = document.getElementById('snow-canvas');
+      const ctx = c.getContext('2d');
+      let w, h;
+      const flakes = Array.from({ length: 90 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 3.2 + 1.2,
+        s: Math.random() * 1.4 + 0.5,
+        d: Math.random() * 1 - 0.5
+      }));
+
+      function resize() {
+        w = c.width = window.innerWidth;
+        h = c.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.beginPath();
+        for (const f of flakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.s;
+          f.x += f.d;
+          if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+        }
+        ctx.fill();
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+
+    /* 4. ticket.jpeg in 6x4 Schnipsel zerschneiden */
+    const travelImgUrl = 'ticket.jpeg';
+
+    let openedDoors = JSON.parse(localStorage.getItem('leo_opened') || '[]');
+    let placedPieces = JSON.parse(localStorage.getItem('leo_placed') || '[]');
+    let selectedPiece = null;
+
+    const doorCoords = [
+      [50, 18],
+      [43, 27], [57, 27],
+      [37, 36], [50, 36], [63, 36],
+      [31, 46], [44, 46], [56, 46], [69, 46],
+      [25, 57], [38, 57], [50, 57], [62, 57], [75, 57],
+      [20, 69], [32, 69], [44, 69], [56, 69], [68, 69], [80, 69],
+      [28, 80], [50, 80], [72, 80]
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function canOpenDoor(day) {
+      const now = new Date();
+      return now.getMonth() === 11 && now.getDate() >= day;
+    }
+
+    function openDoor(day) {
+      if (openedDoors.includes(day)) {
+        showToast(`Türchen ${day} ist schon offen.`);
+        return;
+      }
+      if (!canOpenDoor(day)) {
+        showToast(`Noch bis zum ${day}. Dezember warten.`);
+        return;
+      }
+      openedDoors.push(day);
+      localStorage.setItem('leo_opened', JSON.stringify(openedDoors));
+      renderAll();
+    }
+
+    function placePiece(pieceIdx, slotIdx) {
+      if (pieceIdx !== slotIdx) {
+        showToast('Passt hier nicht.');
+        return;
+      }
+      if (!placedPieces.includes(pieceIdx)) {
+        placedPieces.push(pieceIdx);
+        localStorage.setItem('leo_placed', JSON.stringify(placedPieces));
+        selectedPiece = null;
+        renderAll();
+        if (placedPieces.length === 24) {
+          document.getElementById('voucher-modal').style.display = 'flex';
+        }
+      }
+    }
+
+    function createPieceElement(idx) {
+      const col = idx % 6;
+      const row = Math.floor(idx / 6);
+      const div = document.createElement('div');
+      div.className = 'puzzle-piece' + (selectedPiece === idx ? ' selected' : '');
+      div.style.backgroundImage = `url(${travelImgUrl})`;
+      div.style.backgroundSize = '600% 400%';
+      div.style.backgroundPosition = `${(col / 5) * 100}% ${(row / 3) * 100}%`;
+      div.draggable = true;
+
+      div.addEventListener('dragstart', (e) => {
+        e.dataTransfer.setData('text/plain', String(idx));
+      });
+      div.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectedPiece = selectedPiece === idx ? null : idx;
+        renderPuzzle();
+      });
+      return div;
+    }
+
+    function renderTree() {
+      const tree = document.getElementById('tree-container');
+      tree.querySelectorAll('.door').forEach(d => d.remove());
+
+      doorCoords.forEach(([x, y], i) => {
+        const day = i + 1;
+        const btn = document.createElement('button');
+        btn.className = 'door' + (openedDoors.includes(day) ? ' opened' : '');
+        btn.style.left = x + '%';
+        btn.style.top = y + '%';
+        btn.textContent = openedDoors.includes(day) ? '✨' : day;
+        btn.title = `Türchen ${day}`;
+        btn.onclick = () => openDoor(day);
+        tree.appendChild(btn);
+      });
+    }
+
+    function renderPuzzle() {
+      const board = document.getElementById('puzzle-board');
+      const tray = document.getElementById('puzzle-tray');
+
+      board.innerHTML = '';
+      for (let i = 0; i < 24; i++) {
+        const slot = document.createElement('div');
+        slot.className = 'puzzle-slot' + (selectedPiece !== null && !placedPieces.includes(i) ? ' highlight' : '');
+        if (placedPieces.includes(i)) {
+          slot.appendChild(createPieceElement(i));
+        } else {
+          slot.textContent = i + 1;
+          slot.addEventListener('dragover', (e) => e.preventDefault());
+          slot.addEventListener('drop', (e) => {
+            e.preventDefault();
+            const pieceIdx = Number(e.dataTransfer.getData('text/plain'));
+            placePiece(pieceIdx, i);
+          });
+          slot.addEventListener('click', () => {
+            if (selectedPiece !== null) placePiece(selectedPiece, i);
+          });
+        }
+        board.appendChild(slot);
+      }
+
+      tray.innerHTML = '';
+      openedDoors
+        .map(day => day - 1)
+        .filter(idx => !placedPieces.includes(idx))
+        .forEach(idx => tray.appendChild(createPieceElement(idx)));
+    }
+
+    function renderAll() {
+      renderTree();
+      renderPuzzle();
+    }
+
+    renderAll();
   </script>
 </body>
 </html>
